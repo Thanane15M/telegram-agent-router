@@ -4,6 +4,12 @@ on:
   schedule:
     - cron: "29 6 * * 1"
   workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/upstream-drift.yml'
+      - 'scripts/check_upstream_drift.py'
+      - 'tests/test_upstream_drift.py'
+      - 'UPSTREAM_BOT_API_VERSION'
 
 permissions:
   contents: read
